@@ -275,7 +275,7 @@ fi
 alias sudo='sudo '
 alias h='history -20'
 
-alias du='du -h'
+# alias du='du -h'
 alias dus='du -sh * | sort -h'
 alias psp='ps aux | grep'
 
