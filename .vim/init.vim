@@ -5,17 +5,6 @@ augroup vimrc
   autocmd!
 augroup END
 
-" run control files
-if $VIMDIR == ''
-  if has('nvim')
-    let $VIMDIR = "~/.config/nvim"
-  else
-    let $VIMDIR = "~/.vim"
-  endif
-endif
-let $TOML      = $VIMDIR . '/rc/dein.toml'
-let $LAZY_TOML = $VIMDIR . '/rc/dein_lazy.toml'
-
 " Disable menu.vim
 if has('gui_running')
   setglobal guioptions=Mc
@@ -259,16 +248,14 @@ set conceallevel=0
 " colorscheme
 set background=dark
 if has('gui_running')
-  colorscheme hybrid
-  let g:airline_theme = 'hybrid'
   set guifont=Andale\ Mono\ 12.5
   set guifontwide=Andale\ Mono\ 12
   set antialias
 else
   set t_Co=256
-  colorscheme hybrid
-  let g:airline_theme = 'hybrid'
 endif
+colorscheme hybrid
+let g:airline_theme = 'hybrid'
 
 " ステータスライン設定
 set laststatus=2 "常に表示
@@ -312,6 +299,15 @@ set colorcolumn=80
 " Syntax:
 "----------------------------------------------------------
 
+" run control files
+if $VIMDIR == ''
+  if has('nvim')
+    let $VIMDIR = "~/.config/nvim"
+  else
+    let $VIMDIR = "~/.vim"
+  endif
+endif
+
 " New File Template
 function! s:make_template(file, line)
   if $_make_template == ""
@@ -346,26 +342,92 @@ function! s:make_testbench(file, line)
   endif
 endfunction
 
-autocmd vimrc Filetype text set colorcolumn=80
-autocmd vimrc Filetype markdown set colorcolumn=80
-autocmd vimrc Filetype rst set colorcolumn=80
-
 " vertically split help
 autocmd vimrc FileType help wincmd L
 
+" C / C++
+autocmd vimrc Filetype c setlocal expandtab
+autocmd vimrc Filetype c setlocal tabstop=2
+autocmd vimrc Filetype c setlocal softtabstop=2
+autocmd vimrc Filetype c setlocal shiftwidth=2
+autocmd vimrc Filetype cpp setlocal expandtab
+autocmd vimrc Filetype cpp setlocal tabstop=2
+autocmd vimrc Filetype cpp setlocal softtabstop=2
+autocmd vimrc Filetype cpp setlocal shiftwidth=2
+
 " Python
+autocmd vimrc Filetype python setlocal expandtab
+autocmd vimrc Filetype python setlocal tabstop=4
+autocmd vimrc Filetype python setlocal softtabstop=4
+autocmd vimrc Filetype python setlocal shiftwidth=4
+
 " autocmd vimrc BufNewFile \(plot_\)\@!*.py call s:make_template("template.py", "$")
-autocmd vimrc BufNewFile plot_*.py call s:make_template("plot_template.py", "23")
+" autocmd vimrc BufNewFile plot_*.py call s:make_template("plot_template.py", "23")
 
-autocmd vimrc Filetype go set noexpandtab
-autocmd vimrc Filetype go set tabstop=4
-autocmd vimrc Filetype go set softtabstop=4
-autocmd vimrc Filetype go set shiftwidth=4
+" C#
+autocmd vimrc Filetype cs setlocal expandtab
+autocmd vimrc Filetype cs setlocal tabstop=4
+autocmd vimrc Filetype cs setlocal softtabstop=4
+autocmd vimrc Filetype cs setlocal shiftwidth=4
 
+" HTML
+autocmd vimrc Filetype html setlocal expandtab
+autocmd vimrc Filetype html setlocal tabstop=2
+autocmd vimrc Filetype html setlocal softtabstop=2
+autocmd vimrc Filetype html setlocal shiftwidth=2
+
+" autocmd vimrc BufNewFile *.html s:make_template("template.html", "0")
+
+" Javascript / Typescript
+autocmd vimrc Filetype javascript setlocal expandtab
+autocmd vimrc Filetype javascript setlocal tabstop=2
+autocmd vimrc Filetype javascript setlocal softtabstop=2
+autocmd vimrc Filetype javascript setlocal shiftwidth=2
+autocmd vimrc Filetype javascript.jsx setlocal expandtab
+autocmd vimrc Filetype javascript.jsx setlocal tabstop=2
+autocmd vimrc Filetype javascript.jsx setlocal softtabstop=2
+autocmd vimrc Filetype javascript.jsx setlocal shiftwidth=2
+autocmd vimrc Filetype typescript setlocal expandtab
+autocmd vimrc Filetype typescript setlocal tabstop=2
+autocmd vimrc Filetype typescript setlocal softtabstop=2
+autocmd vimrc Filetype typescript setlocal shiftwidth=2
+autocmd vimrc Filetype typescriptreact setlocal expandtab
+autocmd vimrc Filetype typescriptreact setlocal tabstop=2
+autocmd vimrc Filetype typescriptreact setlocal softtabstop=2
+autocmd vimrc Filetype typescriptreact setlocal shiftwidth=2
+" autocmd vimrc BufNewFile,BufRead *.ts setlocal filetype=javascript
+" autocmd vimrc BufNewFile,BufRead *.tsx setlocal filetype=javascript.jsx
+
+" CSS
+autocmd vimrc Filetype css setlocal expandtab
+autocmd vimrc Filetype css setlocal tabstop=2
+autocmd vimrc Filetype css setlocal softtabstop=2
+autocmd vimrc Filetype css setlocal shiftwidth=2
+
+" JSON
+autocmd vimrc Filetype json setlocal expandtab
+autocmd vimrc Filetype json setlocal tabstop=2
+autocmd vimrc Filetype json setlocal softtabstop=2
+autocmd vimrc Filetype json setlocal shiftwidth=2
+let g:vim_json_syntax_conceal = 0
+
+" Golang
+autocmd vimrc Filetype go setlocal noexpandtab
+autocmd vimrc Filetype go setlocal tabstop=4
+autocmd vimrc Filetype go setlocal softtabstop=4
+autocmd vimrc Filetype go setlocal shiftwidth=4
+
+" Perl
 autocmd vimrc BufNewFile *.pl call s:make_template("template.pl", "5")
 
 " Shell Script
 autocmd vimrc BufNewFile,BufRead *.sh set filetype=zsh
+
+" Markdown
+autocmd vimrc BufNewFile,BufRead *.md set filetype=markdown
+
+" Mail
+autocmd vimrc BufNewFile,BufRead *.mail set filetype=mail
 
 " Verilog
 " verilogのerb記述のsyntaxを変更
@@ -392,21 +454,6 @@ autocmd vimrc BufNewFile,BufRead *.lib set filetype=spice
 autocmd vimrc BufNewFile,BufRead *.tex set filetype=tex
 " autocmd vimrc BufNewFile *.tex call s:make_template("template.tex", "66")
 let g:tex_conceal=''
-autocmd vimrc Filetype tex set colorcolumn=80
-
-" HTML
-" autocmd vimrc BufNewFile *.html s:make_template("template.html", "0")
-" autocmd vimrc BufNewFile,BufRead *.ts set filetype=javascript
-" autocmd vimrc BufNewFile,BufRead *.tsx set filetype=javascript.jsx
-
-" JSON
-let g:vim_json_syntax_conceal = 0
-
-" Markdown
-autocmd vimrc BufNewFile,BufRead *.md set filetype=markdown
-autocmd vimrc Filetype markdown set colorcolumn=80
-
-autocmd vimrc BufNewFile,BufRead *.mail set filetype=mail
 
 " Dotfiles
 " conf files of other user
@@ -531,7 +578,6 @@ let g:mapleader = "\\"
 
 command! Init source $MYVIMRC
 command! Edit tabnew $MYVIMRC
-command! Update call dein#update()
 
 command! -nargs=1 -complete=file D vertical diffsplit <args>
 
